@@ -19,8 +19,11 @@ export class MySQLDatabase{
  }
  batch(statements){return this.execute(statements);}
  async _execute(c,s,state){
-  let sql=mysqlSQL(s.sql),args=[...s.args];const returning=sql.match(/\s+RETURNING (\w+)$/i)?.[1];
-  if(returning)sql=sql.replace(/\s+RETURNING \w+$/i,'');
+  // RETURNING may name one column or a list (e.g. "RETURNING id,promoted_until").
+  const RETURNING=/\s+RETURNING (\w+(?:\s*,\s*\w+)*)$/i;
+  let sql=mysqlSQL(s.sql),args=[...s.args];const returning=sql.match(RETURNING)?.[1].replace(/\s+/g,'');
+  if(returning)sql=sql.replace(RETURNING,'');
+  if(/\bRETURNING\b/i.test(sql))throw Error('Unsupported RETURNING clause');
   const duplicateOK=/ ON CONFLICT(?:\([^)]*\))? DO NOTHING$/i.test(sql);
   sql=sql.replace(/ ON CONFLICT(?:\([^)]*\))? DO NOTHING$/i,'');
   if(/changes\(\)/i.test(sql)){sql=sql.replace(/changes\(\)/gi,'?');args.push(state.changes);}
