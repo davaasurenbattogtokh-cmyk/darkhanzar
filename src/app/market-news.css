@@ -39,3 +39,18 @@
 @media(max-width:1050px){.page-shell.with-news-rail{grid-template-columns:183px minmax(0,1fr)}}
 @media(max-width:800px){.page-shell.with-news-rail{display:block}}
 @media(max-width:1250px){.page-shell.concept-shell.with-news-rail{display:block}}
+
+/* Business news + video news: warm yellow cards so they stand out next to the listings. */
+.market-news-box{padding:14px 16px 16px;border:1px solid #f3c94f;border-radius:14px;background:linear-gradient(160deg,#fff8dc 0%,#ffeeb0 100%);box-shadow:0 6px 18px rgba(214,150,20,.16)}
+.market-news-box+.market-news-box{margin-top:18px}
+.market-news-side{padding-top:22px}
+.market-news-box .market-news-head{border-bottom-color:rgba(176,120,0,.28)}
+.market-news-box .market-news-head span{display:inline-flex;align-items:center;gap:7px}
+.market-news-box .market-news-head span:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px rgba(242,139,22,.22)}
+.market-news-box .market-news-head a{color:#a45a00}
+.market-news-box li a,.market-news-box .market-news-video-list>a{border-bottom-color:rgba(176,120,0,.18)}
+.market-news-box li:last-child a,.market-news-box .market-news-video-list>a:last-child{border-bottom:0}
+.market-news-box .market-news-more{background:#fff;border-color:#f3c94f}
+.market-news-box .market-news-more:hover{background:var(--orange);border-color:var(--orange);color:#101c45}
+.market-news-inline{padding:0;border:0;background:none}
+@media(max-width:1250px){.market-news-inline .market-news-box{padding:16px 18px}}
