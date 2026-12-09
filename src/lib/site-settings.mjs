@@ -1,9 +1,9 @@
 const homeBanner={enabled:true, title:'Ойрхоноос хай. Амархан ол.', subtitle:'Дархан-Уул, Сүхбаатар хот, Хөтөлийн худалдаа, үйлчилгээ нэг дор.', desktopImage:'', mobileImage:'', buttonText:'Зар нэмэх', href:'#post'};
 export const bannerSlots=[
- {id:'homeTop',label:'Нүүр хуудасны дээд баннер',description:'Нүүр хуудсанд, хайлтын хэсгийн дээр.',width:900,height:90,mobileWidth:300,mobileHeight:150},
- {id:'categoryTop',label:'Ангиллын баннер',description:'Сонгосон ангиллын зарын жагсаалтын дээр.',width:300,height:150,mobileWidth:300,mobileHeight:150},
- {id:'newsTop',label:'Мэдээ · дээд баннер',description:'Бизнес мэдээний нүүр болон ангиллын хуудасны дээд хэсэгт.',width:900,height:90,mobileWidth:300,mobileHeight:150},
- {id:'newsArticle',label:'Мэдээ · нийтлэл доторх баннер',description:'Нийтлэлийн бичвэрийн доор, холбоотой мэдээний өмнө.',width:728,height:90,mobileWidth:300,mobileHeight:250},
+ {id:'homeTop',label:'Нүүр хуудасны дээд баннер',description:'Нүүр хуудсанд, хайлтын хэсгийн дээр.',width:1200,height:300,mobileWidth:640,mobileHeight:320},
+ {id:'categoryTop',label:'Ангиллын баннер',description:'Сонгосон ангиллын зарын жагсаалтын дээр.',width:1200,height:200,mobileWidth:640,mobileHeight:320},
+ {id:'newsTop',label:'Мэдээ · дээд баннер',description:'Бизнес мэдээний нүүр болон ангиллын хуудасны дээд хэсэгт.',width:1200,height:300,mobileWidth:640,mobileHeight:320},
+ {id:'newsArticle',label:'Мэдээ · нийтлэл доторх баннер',description:'Нийтлэлийн бичвэрийн доор, холбоотой мэдээний өмнө.',width:800,height:300,mobileWidth:600,mobileHeight:500},
  {id:'inlineCard',label:'15 зар тутмын баннер',description:'15, 30, 45… зарын дараа нэг карт. 3 хүртэл зураг 5 секунд тутам ээлжилнэ.',width:600,height:450,mobileWidth:600,mobileHeight:450},
 ];
 export const defaultSettings = {

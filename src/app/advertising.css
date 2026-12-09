@@ -3,3 +3,41 @@
 @media(max-width:600px){.advertising-placement{margin:12px auto 20px;padding-top:13px}.advertising-homeTop,.advertising-categoryTop{width:300px;max-width:100%}.advertising-homeTop .advertising-surface,.advertising-categoryTop .advertising-surface{aspect-ratio:2/1}.advertising-homeTop .house-ad{padding:16px 18px;flex-wrap:wrap;gap:8px}.advertising-homeTop .house-ad .logo{width:110px;height:23px}.advertising-homeTop .house-ad-copy{flex-basis:100%;gap:5px}.advertising-homeTop .house-ad-copy strong{font-size:20px}.advertising-homeTop .house-ad-copy>span{font-size:10px;-webkit-line-clamp:1}.advertising-homeTop .house-ad-cta{font-size:10px;padding:6px 9px;gap:5px}.advertising-homeTop .house-ad-cta .icon{width:12px;height:12px}.marketplace-intro{padding:4px 0 5px;margin-bottom:5px}.marketplace-intro h1{font-size:23px;max-width:260px;line-height:1.35;letter-spacing:-.5px}.marketplace-intro p{font-size:10px;line-height:1.7;max-width:240px}.marketplace-intro>span{display:none}.banner-slot-picker{grid-template-columns:1fr 1fr;gap:10px}.banner-slot-picker>button{padding:12px;gap:7px}.banner-slot-picker strong{font-size:11px;line-height:1.6}.banner-slot-picker small{font-size:10px}.slot-diagram{height:60px}.slot-diagram:after{height:17px;left:8px;right:8px;bottom:7px}.slot-diagram.homeTop i{top:8px;left:8px;right:8px;height:12px}.slot-diagram.categoryTop i{top:7px;left:calc(50% - 20px);width:40px;height:20px}.banner-placement-preview .advertising-homeTop .house-ad .logo{width:110px}.banner-placement-preview .advertising-homeTop .house-ad-copy strong{font-size:20px}.banner-placement-preview .advertising-homeTop .house-ad{gap:8px;padding:16px 18px}}
 
 @media(max-width:600px){.advertising-homeTop .house-ad,.advertising-categoryTop .house-ad,.banner-placement-preview .advertising-homeTop .house-ad{padding:12px 16px;gap:6px}.advertising-homeTop .house-ad .logo,.advertising-categoryTop .house-ad .logo{height:21px}.advertising-homeTop .house-ad-copy strong,.advertising-categoryTop .house-ad-copy strong,.banner-placement-preview .advertising-homeTop .house-ad-copy strong{font-size:18px}.advertising-homeTop .house-ad-cta,.advertising-categoryTop .house-ad-cta{padding:5px 9px}}
+
+/* Larger banner slots: home/news top 1200x300 (4:1), category 1200x200 (6:1), article 800x300 (8:3); phones 2:1 (article 6:5). */
+.advertising-homeTop,.advertising-categoryTop,.advertising-newsTop{width:100%;max-width:1200px}
+.advertising-newsArticle{width:100%;max-width:800px}
+.advertising-homeTop .advertising-surface,.advertising-newsTop .advertising-surface{aspect-ratio:4/1}
+.advertising-categoryTop .advertising-surface{aspect-ratio:6/1}
+.advertising-newsArticle .advertising-surface{aspect-ratio:8/3}
+.advertising-homeTop .advertising-surface,.advertising-categoryTop .advertising-surface,.advertising-newsTop .advertising-surface,.advertising-newsArticle .advertising-surface{border-radius:10px}
+.advertising-homeTop .house-ad,.advertising-newsTop .house-ad,.advertising-newsArticle .house-ad,.advertising-categoryTop .house-ad,.banner-placement-preview .advertising-homeTop .house-ad{flex-wrap:nowrap;padding:24px 40px;gap:32px}
+.advertising-homeTop .house-ad .logo,.advertising-newsTop .house-ad .logo,.advertising-categoryTop .house-ad .logo,.banner-placement-preview .advertising-homeTop .house-ad .logo{width:200px;height:44px}
+.advertising-homeTop .house-ad-copy,.advertising-newsTop .house-ad-copy,.advertising-categoryTop .house-ad-copy{flex-basis:auto;gap:8px}
+.advertising-homeTop .house-ad-copy strong,.advertising-newsTop .house-ad-copy strong,.banner-placement-preview .advertising-homeTop .house-ad-copy strong{font-size:34px}
+.advertising-categoryTop .house-ad-copy strong,.advertising-newsArticle .house-ad-copy strong{font-size:28px}
+.advertising-homeTop .house-ad-copy>span,.advertising-newsTop .house-ad-copy>span,.advertising-categoryTop .house-ad-copy>span,.advertising-newsArticle .house-ad-copy>span{display:-webkit-box;font-size:15px;-webkit-line-clamp:2}
+.advertising-homeTop .house-ad-cta,.advertising-newsTop .house-ad-cta,.advertising-categoryTop .house-ad-cta,.advertising-newsArticle .house-ad-cta{font-size:15px;padding:14px 20px;gap:8px}
+.advertising-homeTop .house-ad-cta .icon,.advertising-newsTop .house-ad-cta .icon,.advertising-categoryTop .house-ad-cta .icon,.advertising-newsArticle .house-ad-cta .icon{width:17px;height:17px}
+.advertising-newsArticle .house-ad{flex-wrap:wrap;align-content:center;padding:28px 36px;gap:14px}
+.advertising-newsArticle .house-ad .logo{width:170px;height:38px}
+.advertising-newsArticle .house-ad-copy{flex-basis:100%}
+@media(max-width:1150px) and (min-width:601px){
+.advertising-homeTop .house-ad,.advertising-newsTop .house-ad,.advertising-categoryTop .house-ad,.banner-placement-preview .advertising-homeTop .house-ad{padding:18px 26px;gap:20px}
+.advertising-homeTop .house-ad .logo,.advertising-newsTop .house-ad .logo,.advertising-categoryTop .house-ad .logo,.banner-placement-preview .advertising-homeTop .house-ad .logo{width:150px;height:33px}
+.advertising-homeTop .house-ad-copy strong,.advertising-newsTop .house-ad-copy strong,.banner-placement-preview .advertising-homeTop .house-ad-copy strong{font-size:26px}
+.advertising-categoryTop .house-ad-copy strong{font-size:22px}
+.advertising-categoryTop .house-ad-copy>span{display:none}
+.advertising-homeTop .house-ad-cta,.advertising-newsTop .house-ad-cta,.advertising-categoryTop .house-ad-cta{font-size:13px;padding:10px 14px}
+}
+@media(max-width:600px){
+.advertising-homeTop,.advertising-categoryTop,.advertising-newsTop,.advertising-newsArticle{width:100%;max-width:100%}
+.advertising-homeTop .advertising-surface,.advertising-categoryTop .advertising-surface,.advertising-newsTop .advertising-surface{aspect-ratio:2/1}
+.advertising-newsArticle .advertising-surface{aspect-ratio:6/5}
+.advertising-homeTop .house-ad,.advertising-categoryTop .house-ad,.advertising-newsTop .house-ad,.advertising-newsArticle .house-ad,.banner-placement-preview .advertising-homeTop .house-ad{flex-wrap:wrap;align-content:center;padding:18px 20px;gap:10px}
+.advertising-homeTop .house-ad .logo,.advertising-categoryTop .house-ad .logo,.advertising-newsTop .house-ad .logo,.advertising-newsArticle .house-ad .logo,.banner-placement-preview .advertising-homeTop .house-ad .logo{width:130px;height:28px}
+.advertising-homeTop .house-ad-copy,.advertising-categoryTop .house-ad-copy,.advertising-newsTop .house-ad-copy,.advertising-newsArticle .house-ad-copy{flex-basis:100%;gap:6px}
+.advertising-homeTop .house-ad-copy strong,.advertising-categoryTop .house-ad-copy strong,.advertising-newsTop .house-ad-copy strong,.advertising-newsArticle .house-ad-copy strong,.banner-placement-preview .advertising-homeTop .house-ad-copy strong{font-size:22px}
+.advertising-homeTop .house-ad-copy>span,.advertising-categoryTop .house-ad-copy>span,.advertising-newsTop .house-ad-copy>span,.advertising-newsArticle .house-ad-copy>span{display:-webkit-box;font-size:12px;-webkit-line-clamp:2}
+.advertising-homeTop .house-ad-cta,.advertising-categoryTop .house-ad-cta,.advertising-newsTop .house-ad-cta,.advertising-newsArticle .house-ad-cta{font-size:12px;padding:8px 12px}
+}
