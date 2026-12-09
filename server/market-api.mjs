@@ -23,7 +23,7 @@ export function publicListing(row,owner=false){
  const data=JSON.parse(row.data_json);
  return {...data,place:locationLabels[data.place]||data.place,id:row.id,status:row.status,createdAt:row.created_at,ownerId:owner?row.owner_id:'registered-seller',persisted:true,updatedAt:row.updated_at,featured:row.status==='published'&&row.promoted_until>Date.now(),promotedUntil:row.promoted_until||undefined};
 }
-const categoryNames={property:'Үл хөдлөх',cars:'Автомашин',fashion:'Хувцас, хэрэглэл',jobs:'Ажлын зар',kids:'Хүүхдийн бараа',computers:'Компьютер, сэлбэг',phones:'Утас, дугаар',electronics:'Цахилгаан бараа',home:'Гэр ахуйн бараа',equipment:'Төхөөрөмж, материал',hobby:'Амралт, спорт, хобби',health:'Эрүүл мэнд, гоо сайхан',animals:'Мал, амьтан, ургамал',services:'Үйлчилгээ',free:'Үнэгүй өгнө'};
+const categoryNames={property:'Үл хөдлөх',cars:'Автомашин',fashion:'Хувцас, хэрэглэл',jobs:'Ажлын зар',kids:'Хүүхдийн бараа',computers:'Компьютер, сэлбэг',phones:'Утас, дугаар',electronics:'Цахилгаан бараа',home:'Гэр ахуйн бараа',equipment:'Төхөөрөмж, материал',hobby:'Амралт, спорт, хобби',health:'Эрүүл мэнд, гоо сайхан',animals:'Мал, амьтан, ургамал',services:'Үйлчилгээ',free:'Үнэгүй өгнө',newyear:'Шинэ жил'};
 function cleanDraft(d,who){
  const error=validateDraft(d);if(error)throw new PublicError(error);
  if(!Object.hasOwn(categoryNames,d.category)||!Array.isArray(d.images)||d.images.length>8||d.images.some(x=>typeof x!=='string'||!/^\/api\/listing-media\/[a-f0-9-]{36}\.jpg$/.test(x)))throw new PublicError('Бодит зарын зургаа байршуулна уу. Жишээ зураг ашиглахгүй.');

@@ -1,7 +1,7 @@
 // Turns a Facebook page post (free text) into a Darkhanzar listing draft.
 // Only posts that carry a phone number become listings; photos are checked by the importer.
 
-const categoryNames={property:'Үл хөдлөх',cars:'Автомашин',fashion:'Хувцас, хэрэглэл',jobs:'Ажлын зар',kids:'Хүүхдийн бараа',computers:'Компьютер, сэлбэг',phones:'Утас, дугаар',electronics:'Цахилгаан бараа',home:'Гэр ахуйн бараа',equipment:'Төхөөрөмж, материал',hobby:'Амралт, спорт, хобби',health:'Эрүүл мэнд, гоо сайхан',animals:'Мал, амьтан, ургамал',services:'Үйлчилгээ',free:'Үнэгүй өгнө'};
+const categoryNames={property:'Үл хөдлөх',cars:'Автомашин',fashion:'Хувцас, хэрэглэл',jobs:'Ажлын зар',kids:'Хүүхдийн бараа',computers:'Компьютер, сэлбэг',phones:'Утас, дугаар',electronics:'Цахилгаан бараа',home:'Гэр ахуйн бараа',equipment:'Төхөөрөмж, материал',hobby:'Амралт, спорт, хобби',health:'Эрүүл мэнд, гоо сайхан',animals:'Мал, амьтан, ургамал',services:'Үйлчилгээ',free:'Үнэгүй өгнө',newyear:'Шинэ жил'};
 const placeLabels={darkhan:'Дархан',khongor:'Хонгор',orkhon:'Орхон',sharyngol:'Шарын гол',sukhbaatar:'Сүхбаатар хот',khutul:'Хөтөл'};
 
 // Keyword → category. Phrases are matched on lower-cased text; the category with most hits wins.

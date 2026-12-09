@@ -15,6 +15,7 @@ export const regions = [
   {id:'khutul',label:'Хөтөл',parent:'Сэлэнгэ',detail:'Хөтөл хот'},
 ];
 export const categories = [
+  {id:'newyear',label:'Шинэ жил',icon:'newyear',root:'Шинэ жил'},
   {id:'property',label:'Үл хөдлөх',icon:'apartment',root:'Үл хөдлөх'},
   {id:'cars',label:'Автомашин',icon:'car',root:'Автомашин'},
   {id:'fashion',label:'Хувцас, хэрэглэл',icon:'fashion',root:'Хувцас хэрэглэл'},

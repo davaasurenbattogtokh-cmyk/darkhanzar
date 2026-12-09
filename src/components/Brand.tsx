@@ -1,2 +1,4 @@
-export function Icon({name,className=''}:{name:string;className?:string}) {return <svg className={`icon ${className}`} viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href={`/brand/icons.svg#dz-${name}`}/></svg>;}
+// Icons added after the bundled sprite (public/brand/icons.svg is restored from asset-bundle on build).
+const extraIcons:Record<string,string>={newyear:'M12 2L13 4L15 4.3L13.5 5.7L13.9 7.8L12 6.8L10.1 7.8L10.5 5.7L9 4.3L11 4Z M12 8L7.5 13H10L6 18H18L14 13H16.5Z M12 18V22 M9.5 22H14.5'};
+export function Icon({name,className=''}:{name:string;className?:string}) {if(extraIcons[name])return <svg className={`icon ${className}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={extraIcons[name]}/></svg>;return <svg className={`icon ${className}`} viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href={`/brand/icons.svg#dz-${name}`}/></svg>;}
 export function Logo(){return <svg className="logo" viewBox="125 180 1065 215" role="img" aria-label="Darkhanzar"><image href="/brand/logo-source.png" width="1254" height="1254"/></svg>;}
