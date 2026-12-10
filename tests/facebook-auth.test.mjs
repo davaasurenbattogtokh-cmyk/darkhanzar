@@ -35,7 +35,7 @@ const profile=(extra={})=>({id:'10001',name:'Бат Болд',email:'Bat@Example
 
 test('Facebook sign-in is off until a numeric app id and 32-hex secret are configured',async()=>{
  assert.equal(facebookReady({}),false);assert.equal(facebookReady({FACEBOOK_APP_ID:'abc',FACEBOOK_APP_SECRET:'x'}),false);assert.equal(facebookReady(env),true);
- assert.deepEqual(await (await handleAuth(new Request(origin+'/api/auth/providers'),null,env)).json(),{google:false,facebook:true});
+ assert.deepEqual(await (await handleAuth(new Request(origin+'/api/auth/providers'),null,env)).json(),{google:false,facebook:true,phone:false});
  const off=await handleAuth(new Request(origin+'/api/auth/facebook'),null,{});assert.equal(off.status,200);assert.equal(off.headers.get('location'),null);
  assert.match(await (await handleAuth(new Request(origin+'/login'),null,env)).text(),/api\/auth\/facebook/);
  assert.doesNotMatch(await (await handleAuth(new Request(origin+'/login'),null,{})).text(),/api\/auth\/facebook/);

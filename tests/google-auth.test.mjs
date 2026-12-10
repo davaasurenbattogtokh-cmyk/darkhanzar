@@ -33,8 +33,8 @@ function callback(pool,{cookie,state,code='fixture-code'},claims,seen={}){
 
 test('Google sign-in is off until a real client id and secret are configured',async()=>{
  assert.equal(googleReady({}),false);assert.equal(googleReady({GOOGLE_CLIENT_ID:'x',GOOGLE_CLIENT_SECRET:'y'}),false);assert.equal(googleReady(env),true);
- const off=await handleAuth(new Request(origin+'/api/auth/providers'),null,{});assert.deepEqual(await off.json(),{google:false,facebook:false});
- const on=await handleAuth(new Request(origin+'/api/auth/providers'),null,env);assert.deepEqual(await on.json(),{google:true,facebook:false});
+ const off=await handleAuth(new Request(origin+'/api/auth/providers'),null,{});assert.deepEqual(await off.json(),{google:false,facebook:false,phone:false});
+ const on=await handleAuth(new Request(origin+'/api/auth/providers'),null,env);assert.deepEqual(await on.json(),{google:true,facebook:false,phone:false});
  const disabled=await handleAuth(new Request(origin+'/api/auth/google'),null,{});assert.equal(disabled.status,200);assert.equal(disabled.headers.get('location'),null);
  assert.doesNotMatch(await (await handleAuth(new Request(origin+'/login'),null,{})).text(),/api\/auth\/google/);
  assert.match(await (await handleAuth(new Request(origin+'/login'),null,env)).text(),/api\/auth\/google/);

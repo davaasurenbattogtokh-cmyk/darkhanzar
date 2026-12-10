@@ -8,13 +8,14 @@ function GoogleMark(){return <svg viewBox="0 0 24 24" aria-hidden="true"><path f
 function FacebookMark(){return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.88 11.85v-8.38H7.08V12h3.04V9.36c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.68.23 2.68.23v2.95h-1.51c-1.49 0-1.95.93-1.95 1.88V12h3.32l-.53 3.47h-2.79v8.38A12 12 0 0 0 24 12Z"/></svg>;}
 
 export default function LoginChoices(){
- const [google,setGoogle]=useState(false),[facebook,setFacebook]=useState(false);
- useEffect(()=>{const controller=new AbortController();fetch('/api/auth/providers',{cache:'no-store',signal:controller.signal}).then(r=>r.ok?r.json():null).then((d:{google?:boolean;facebook?:boolean}|null)=>{setGoogle(d?.google===true);setFacebook(d?.facebook===true);}).catch(()=>{});return()=>controller.abort();},[]);
+ const [google,setGoogle]=useState(false),[facebook,setFacebook]=useState(false),[phone,setPhone]=useState(false);
+ useEffect(()=>{const controller=new AbortController();fetch('/api/auth/providers',{cache:'no-store',signal:controller.signal}).then(r=>r.ok?r.json():null).then((d:{google?:boolean;facebook?:boolean;phone?:boolean}|null)=>{setGoogle(d?.google===true);setFacebook(d?.facebook===true);setPhone(d?.phone===true);}).catch(()=>{});return()=>controller.abort();},[]);
  const missing=[!google&&'Google',!facebook&&'Facebook'].filter(Boolean).join(', ');
  return <div className="login-body social-login-body">
   <div className="social-login-brand"><Logo/></div>
   <p className="social-login-intro">Ойрхон хай. Амархан ол.<br/><span>Нэвтрэх аргаа сонгоорой.</span></p>
   <a href={`/login?return_to=${MINE_RETURN}`} target="_top" className="button button-navy full-width market-login-link"><Icon name="verified"/>Бүртгэлээр нэвтрэх</a><p className="market-entry-help">И-мэйл бүртгэлээр бодит зараа хадгалж, QPay-аар онцгой болгоно.</p><div className="social-login-options" aria-label="Хэрэглэгч нэвтрэх сонголт">
+   {phone&&<a href={`/login?return_to=${MINE_RETURN}`} target="_top" className="social-provider phone-provider"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg><span>Утасны дугаараар нэвтрэх<small>SMS кодоор</small></span></a>}
    {google
     ?<a href={`/api/auth/google?return_to=${MINE_RETURN}`} target="_top" className="social-provider google-provider"><GoogleMark/><span>Google-ээр нэвтрэх<small>Gmail бүртгэлээрээ</small></span></a>
     :<button type="button" className="social-provider google-provider" disabled aria-describedby="social-connection-status"><GoogleMark/><span>Google-ээр нэвтрэх<small>Gmail бүртгэлээрээ</small></span><span className="social-provider-status">Холбогдоогүй</span></button>}
