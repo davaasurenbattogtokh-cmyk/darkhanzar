@@ -1,0 +1,24 @@
+/* «Апп суулгах» banner and guide (InstallApp). */
+.install-banner{position:fixed;z-index:60;right:20px;bottom:20px;width:min(420px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border:1px solid #f3c94f;border-radius:16px;background:linear-gradient(160deg,#fff8dc,#ffeeb0);box-shadow:0 12px 32px rgba(16,28,69,.18);color:#101c45;font-family:'Nunito Sans',system-ui,sans-serif;animation:install-in .35s ease-out}
+.install-banner img{width:44px;height:44px;border-radius:11px;flex-shrink:0;box-shadow:0 2px 8px rgba(16,28,69,.12)}
+.install-banner-copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.install-banner-copy strong{font:800 15px/1.2 Nunito,sans-serif}
+.install-banner-copy span{font-size:12px;line-height:1.35;color:#5b4a2a}
+.install-banner-go{flex-shrink:0;border:0;border-radius:10px;padding:10px 14px;background:#f28b16;color:#101c45;font:800 13px/1 Nunito,sans-serif;cursor:pointer}
+.install-banner-go:hover{background:#e07a05}
+.install-banner-close{flex-shrink:0;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:#7a6a48;font-size:22px;line-height:1;cursor:pointer}
+.install-banner-close:hover{background:rgba(16,28,69,.08)}
+@keyframes install-in{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.install-guide-backdrop{position:fixed;inset:0;z-index:70;display:grid;place-items:end center;background:rgba(16,28,69,.45);padding:12px}
+.install-guide{position:relative;width:min(440px,100%);margin-bottom:max(12px,env(safe-area-inset-bottom));padding:26px 22px 22px;border-radius:18px;background:#fff;color:#101c45;text-align:center;font-family:'Nunito Sans',system-ui,sans-serif;box-shadow:0 18px 48px rgba(16,28,69,.3);animation:install-in .3s ease-out}
+.install-guide>.install-banner-close{position:absolute;top:10px;right:10px}
+.install-guide img{width:64px;height:64px;border-radius:16px;box-shadow:0 4px 14px rgba(16,28,69,.14)}
+.install-guide h3{margin:14px 0 10px;font:800 19px/1.25 Nunito,sans-serif}
+.install-guide p{margin:0 0 16px;color:#5b6478}
+.install-guide ol{margin:4px 0 0;padding:0 0 0 22px;text-align:left;display:grid;gap:10px;font-size:14px;line-height:1.45}
+.install-guide .install-banner-go{padding:12px 22px;font-size:14px}
+.install-share{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#eef2ff;color:#2563eb;font-size:13px;vertical-align:-4px}
+.install-link{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+@media(min-width:601px){.install-guide-backdrop{place-items:center}}
+/* Phones: sit above the bottom navigation bar. */
+@media(max-width:600px){.install-banner{left:12px;right:12px;width:auto;bottom:calc(80px + env(safe-area-inset-bottom))}}

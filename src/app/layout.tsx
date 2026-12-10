@@ -11,7 +11,11 @@ import './concept.css';
 import './source-sync.css';
 import './promotions.css';
 import './market-news.css';
+import './install.css';
+import type { Viewport } from 'next';
 import VisitTracker from '@/components/VisitTracker';
+import InstallApp from '@/components/InstallApp';
+export const viewport: Viewport = {themeColor:'#ffffff'};
 const siteTitle='Darkhanzar — Ойрхон хай. Амархан ол.';
 const siteDescription='Дархан-Уул аймгийн зарын нэгдсэн платформ. Орон нутгийн худалдаа, үйлчилгээ, ажлын зар.';
 // Link previews (Facebook, Messenger, Viber, X): without og:image a shared link shows as plain text.
@@ -22,5 +26,8 @@ export const metadata: Metadata = {
  twitter:{card:'summary_large_image',title:siteTitle,description:siteDescription,images:['/og.png']},
  // fb:app_id (the public Facebook app ID, same app as Facebook login). Inherited by every page, /news included.
  facebook:{appId:process.env.FACEBOOK_APP_ID||'1190178560029395'},
+ // Installable app (PWA): home-screen icons and iPhone full-screen mode.
+ icons:{icon:[{url:'/icons/icon.svg',type:'image/svg+xml'},{url:'/icons/icon-192.png',sizes:'192x192',type:'image/png'}],apple:'/icons/apple-touch-icon.png'},
+ appleWebApp:{capable:true,title:'Darkhanzar',statusBarStyle:'default'},
 };
-export default function RootLayout({children}:{children:React.ReactNode}) {return <html lang="mn"><body>{children}<VisitTracker/></body></html>;}
+export default function RootLayout({children}:{children:React.ReactNode}) {return <html lang="mn"><body>{children}<VisitTracker/><InstallApp/></body></html>;}
