@@ -1,5 +1,6 @@
 import {adminIdentity,validMutationOrigin,storeImage} from './admin-api.mjs';
 import {uploadVideo,serveVideo} from './news-video-files.mjs';
+import {LOCAL_NEWS_CATEGORY} from '../src/lib/news-categories.mjs';
 import {NewsError,listPublished,highlights,listVideos,listAll,createArticle,updateArticle,deleteArticle} from './news-store.mjs';
 
 // Public news feed plus the newsroom API used by admins and editors.
@@ -11,7 +12,9 @@ export function newsroomIdentity(request,env){
  let name=request.headers.get('oai-authenticated-user-full-name')||'Редакц';
  if(request.headers.get('oai-authenticated-user-full-name-encoding')==='percent-encoded-utf-8'){try{name=decodeURIComponent(name);}catch{name='Редакц';}}
  // Role headers come only from the trusted Node boundary; client-sent oai-* headers are stripped.
- return {authenticated:admin.authenticated,staff:admin.authorized||(admin.authenticated&&role==='editor'),id:admin.userId,name:name.slice(0,100)};
+ // A local news editor writes only in «Дарханы мэдээлэл» (scope); admins and editors have no scope.
+ const local=!admin.authorized&&admin.authenticated&&role==='localeditor';
+ return {authenticated:admin.authenticated,staff:admin.authorized||(admin.authenticated&&role==='editor')||local,scope:local?LOCAL_NEWS_CATEGORY:'',id:admin.userId,name:name.slice(0,100)};
 }
 
 export async function handleNewsAPI(request,env){
@@ -35,13 +38,22 @@ export async function handleNewsAPI(request,env){
  if(!who.authenticated)return json({error:'Нэвтэрнэ үү.'},401);
  if(!who.staff)return json({error:'Мэдээ удирдах эрх байхгүй байна.'},403);
  try{
-  if(request.method==='GET'&&path==='/api/admin/news')return json({items:await listAll(env)});
+  if(request.method==='GET'&&path==='/api/admin/news'){const items=await listAll(env);return json({items:who.scope?items.filter(a=>a.category===who.scope):items});}
   if(!validMutationOrigin(request))return json({error:'Хүсэлтийн эх сурвалж буруу байна.'},403);
   if(path==='/api/admin/news/upload'&&request.method==='POST')return storeImage(request,env);
   if(path==='/api/admin/news/video'&&request.method==='POST')return uploadVideo(request,env);
   if(!request.headers.get('Content-Type')?.includes('application/json'))return json({error:'JSON хүсэлт шаардлагатай.'},415);
   const raw=await request.text();if(raw.length>210000)return json({error:'Мэдээ хэт урт байна.'},413);
   let input;try{input=JSON.parse(raw);}catch{return json({error:'Хүсэлт буруу байна.'},400);}
+  if(who.scope&&input&&typeof input==='object'){
+   // Scoped editors: only their section, never the site-wide «Онцлох» slot, and only articles already in their section.
+   if(request.method!=='DELETE'&&input.category!==who.scope)return json({error:'Та зөвхөн «Дарханы мэдээлэл» ангилалд мэдээ оруулах эрхтэй.'},403);
+   input.featured=false;
+   if(request.method!=='POST'){
+    const current=typeof input.id==='string'?await env.DB.prepare('SELECT category FROM news_articles WHERE id=?').bind(input.id).first():null;
+    if(current&&current.category!==who.scope)return json({error:'Энэ мэдээг засах эрх танд байхгүй.'},403);
+   }
+  }
   if(request.method==='POST')return json({item:await createArticle(env,input,who)},201);
   if(request.method==='PUT')return json({item:await updateArticle(env,input?.id,input)});
   if(request.method==='DELETE'){await deleteArticle(env,input?.id);return json({ok:true});}

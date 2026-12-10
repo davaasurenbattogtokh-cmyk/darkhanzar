@@ -8,14 +8,14 @@ function fixture(){
  const users=[{id:'owner-id',email:'owner@example.test',name:'Эзэн',role:'admin',password_hash:'x',created_at:1}];
  const sessions=[{user_id:'owner-id'}],identities=[],audit=[];
  const exec=(sql,a)=>{
-  if(sql.startsWith("SELECT id,email,name,role,created_at FROM auth_users WHERE role IN"))return users.filter(u=>['admin','editor','moderator'].includes(u.role));
+  if(sql.startsWith("SELECT id,email,name,role,created_at FROM auth_users WHERE role IN"))return users.filter(u=>['admin','editor','moderator','localeditor'].includes(u.role));
   if(sql.startsWith('SELECT id FROM auth_users WHERE email=?'))return users.filter(u=>u.email===a[0]);
-  if(sql.startsWith("SELECT id,email,name,role FROM auth_users WHERE id=? AND role IN"))return users.filter(u=>u.id===a[0]&&['admin','editor','moderator'].includes(u.role));
+  if(sql.startsWith("SELECT id,email,name,role FROM auth_users WHERE id=? AND role IN"))return users.filter(u=>u.id===a[0]&&['admin','editor','moderator','localeditor'].includes(u.role));
   if(sql.startsWith('INSERT INTO auth_users')){users.push({id:a[0],email:a[1],name:a[2],password_hash:a[3],role:a[4],created_at:a[5]});return [];}
   if(sql.startsWith('UPDATE auth_users SET password_hash')){users.find(u=>u.id===a[1]).password_hash=a[0];return [];}
   if(sql.startsWith('DELETE FROM auth_sessions')){for(let i=sessions.length-1;i>=0;i--)if(sessions[i].user_id===a[0])sessions.splice(i,1);return [];}
   if(sql.startsWith('DELETE FROM auth_identities'))return [];
-  if(sql.startsWith('DELETE FROM auth_users')){const i=users.findIndex(u=>u.id===a[0]&&['admin','editor','moderator'].includes(u.role));if(i>=0)users.splice(i,1);return [];}
+  if(sql.startsWith('DELETE FROM auth_users')){const i=users.findIndex(u=>u.id===a[0]&&['admin','editor','moderator','localeditor'].includes(u.role));if(i>=0)users.splice(i,1);return [];}
   if(sql.startsWith('INSERT INTO admin_audit')){audit.push(a[1]);return [];}
   throw Error('unexpected SQL '+sql);
  };

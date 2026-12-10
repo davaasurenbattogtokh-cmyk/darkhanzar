@@ -53,8 +53,9 @@ export async function handleAdminAPI(request,env){
    const role=request.headers.get('oai-authenticated-user-role');
    const editor=identity.authenticated&&!identity.authorized&&role==='editor';
    const moderator=identity.authenticated&&!identity.authorized&&role==='moderator';
+   const localEditor=identity.authenticated&&!identity.authorized&&role==='localeditor';
    let name=request.headers.get('oai-authenticated-user-full-name')||'';try{name=decodeURIComponent(name);}catch{name='';}
-   return json({authenticated:identity.authenticated,authorized:identity.authorized,primary:identity.primary,editor,moderator,name:(identity.authorized||editor||moderator)?name.slice(0,100):undefined,email:identity.authorized?identity.email:undefined});
+   return json({authenticated:identity.authenticated,authorized:identity.authorized,primary:identity.primary,editor,moderator,localEditor,name:(identity.authorized||editor||moderator||localEditor)?name.slice(0,100):undefined,email:identity.authorized?identity.email:undefined});
   }
   if(!path.startsWith('/api/admin/'))return json({error:'Олдсонгүй.'},404);
   if(!identity.authenticated)return json({error:'Админы эрхээр нэвтэрнэ үү.'},401);

@@ -9,7 +9,7 @@ import '../app/news/news.css';
 
 type Article={id:string;slug:string;title:string;summary:string;body:string;category:string;cover:string;video:string;status:'draft'|'published';featured:boolean;author:string;views:number;updatedAt:number;publishedAt:number};
 type Draft={id?:string;title:string;summary:string;body:string;category:string;cover:string;video:string;featured:boolean};
-const empty=():Draft=>({title:'',summary:'',body:'',category:newsCategories[0].id,cover:'',video:'',featured:false});
+const empty=(category=newsCategories[0].id):Draft=>({title:'',summary:'',body:'',category,cover:'',video:'',featured:false});
 const date=(ms:number)=>ms?new Date(ms).toLocaleString('mn-MN',{timeZone:'Asia/Ulaanbaatar',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
 
 async function api(method:string,body?:object){
@@ -42,13 +42,14 @@ function uploadVideo(file:File,onProgress:(pct:number)=>void){
 }
 const videoInput=(v:string)=>youtubeWatch(v)||v;
 
-export default function NewsAdmin(){
+// category: a local news editor's only section (the server enforces it too).
+export default function NewsAdmin({category}:{category?:string}={}){
  const [items,setItems]=useState<Article[]>([]),[loading,setLoading]=useState(true),[filter,setFilter]=useState<'all'|'published'|'draft'>('all');
  const [progress,setProgress]=useState<number|null>(null),[draft,setDraft]=useState<Draft|null>(null),[preview,setPreview]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
  const bodyRef=useRef<HTMLTextAreaElement>(null);
  async function load(){setLoading(true);try{setItems((await api('GET')).items||[]);}catch(e){setError((e as Error).message);}finally{setLoading(false);}}
  useEffect(()=>{load();},[]);
- const edit=(a?:Article)=>{setError('');setNotice('');setPreview(false);setDraft(a?{id:a.id,title:a.title,summary:a.summary,body:a.body,category:a.category,cover:a.cover,video:videoInput(a.video||''),featured:a.featured}:empty());window.scrollTo({top:0});};
+ const edit=(a?:Article)=>{setError('');setNotice('');setPreview(false);setDraft(a?{id:a.id,title:a.title,summary:a.summary,body:a.body,category:a.category,cover:a.cover,video:videoInput(a.video||''),featured:a.featured}:empty(category));window.scrollTo({top:0});};
  const set=<K extends keyof Draft>(k:K,v:Draft[K])=>setDraft(d=>d&&{...d,[k]:v});
  function wrap(before:string,after=before,placeholder='текст'){
   const el=bodyRef.current;if(!el||!draft)return;
@@ -87,7 +88,7 @@ export default function NewsAdmin(){
    <div className="admin-card-heading"><h2>{draft.id?'Мэдээ засах':'Шинэ мэдээ'}</h2><button className="text-button" onClick={()=>{if(window.confirm('Хадгалаагүй өөрчлөлт алга болно. Гарах уу?'))setDraft(null);}}>← Жагсаалт руу</button></div>
    <div className="admin-form-grid">
     <label>Гарчиг<input value={draft.title} maxLength={200} onChange={e=>set('title',e.target.value)} placeholder="Мэдээний гарчиг"/><small>{draft.title.length}/200</small></label>
-    <label>Ангилал<select value={draft.category} onChange={e=>set('category',e.target.value)}>{newsCategories.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select></label>
+    <label>Ангилал<select value={draft.category} disabled={!!category} onChange={e=>set('category',e.target.value)}>{newsCategories.filter(c=>!category||c.id===category).map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select></label>
     <label>Товч агуулга (lead)<textarea rows={3} maxLength={400} value={draft.summary} onChange={e=>set('summary',e.target.value)} placeholder="Хоосон орхивол бичвэрийн эхнээс автоматаар авна. Facebook-т хуваалцахад харагдана."/><small>{draft.summary.length}/400</small></label>
     <div><b>Нүүр зураг</b><p className="admin-muted">1200 × 630 px орчим, 5MB хүртэл. Facebook-т хуваалцахад энэ зураг гарна.</p>
      {draft.cover?<img src={draft.cover} alt="" style={{width:'100%',maxWidth:360,borderRadius:10,display:'block',marginBottom:8}}/>:null}
@@ -122,7 +123,7 @@ export default function NewsAdmin(){
    </>}
   </section>
   <section className="admin-card">
-   <label className="admin-check"><input type="checkbox" checked={draft.featured} onChange={e=>set('featured',e.target.checked)}/>Нүүр хуудсанд онцлох нийтлэл болгох</label>
+   {!category&&<label className="admin-check"><input type="checkbox" checked={draft.featured} onChange={e=>set('featured',e.target.checked)}/>Нүүр хуудсанд онцлох нийтлэл болгох</label>}
    <div style={{display:'flex',gap:10,flexWrap:'wrap',marginTop:14}}>
     <button className="button button-outline" disabled={busy} onClick={()=>save('draft')}>Ноорог хадгалах</button>
     <button className="button button-primary" disabled={busy} onClick={()=>save('published')}><Icon name="check-circle"/>{busy?'Түр хүлээнэ үү…':'Нийтлэх'}</button>

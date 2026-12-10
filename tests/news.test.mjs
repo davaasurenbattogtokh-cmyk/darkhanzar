@@ -71,3 +71,20 @@ test('Publishing fixes the public date; feed, featured, most-read, category and 
  assert.equal((await handleNewsAPI(req('DELETE',{id:a.id},H),env)).status,200);
  assert.equal((await handleNewsAPI(req('DELETE',{id:a.id},H),env)).status,404);
 });
+
+test('A local news editor writes only in «Дарханы мэдээлэл»: no other section, no featured slot, no other articles',async()=>{
+ const {env}=fixture(),local={...staff('local'),'oai-authenticated-user-role':'localeditor'};
+ const other=(await (await handleNewsAPI(req('POST',article({title:'Улсын эдийн засгийн мэдээ'}),staff('admin')),env)).json()).item;
+ assert.equal((await handleNewsAPI(req('POST',article({title:'Эдийн засгийн мэдээ оруулав'}),local),env)).status,403,'other section refused');
+ let r=await handleNewsAPI(req('POST',article({title:'Дархан хотод шинэ цэцэрлэг',category:'darkhan',featured:true}),local),env);
+ assert.equal(r.status,201);const mine=(await r.json()).item;assert.equal(mine.featured,false,'cannot take the featured slot');
+ const list=await (await handleNewsAPI(req('GET',null,local),env)).json();
+ assert.deepEqual(list.items.map(i=>i.id),[mine.id],'sees only its section');
+ assert.equal((await handleNewsAPI(req('PUT',{...article({category:'darkhan'}),id:other.id},local),env)).status,403,'cannot pull an article into its section');
+ assert.equal((await handleNewsAPI(req('PUT',{...article({category:'economy'}),id:mine.id},local),env)).status,403,'cannot move out');
+ assert.equal((await handleNewsAPI(req('DELETE',{id:other.id},local),env)).status,403);
+ assert.equal((await handleNewsAPI(req('PUT',{...article({category:'darkhan',title:'Дархан хотод шинэ цэцэрлэг нээгдэв'}),id:mine.id},local),env)).status,200);
+ assert.equal((await handleNewsAPI(req('DELETE',{id:mine.id},local),env)).status,200);
+ // Admins and editors still see and manage every section.
+ assert.equal((await (await handleNewsAPI(req('GET',null,staff('editor')),env)).json()).items.length,1);
+});

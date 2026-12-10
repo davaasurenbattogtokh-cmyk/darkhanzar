@@ -2,8 +2,8 @@
 import {useEffect,useState} from 'react';
 import {Icon} from './Brand';
 
-type Role='admin'|'editor'|'moderator';
-const roleLabels:Record<Role,string>={admin:'Админ',editor:'Редактор',moderator:'Хяналтын ажилтан'};
+type Role='admin'|'editor'|'moderator'|'localeditor';
+const roleLabels:Record<Role,string>={admin:'Админ',editor:'Редактор',moderator:'Хяналтын ажилтан',localeditor:'Орон нутгийн мэдээллийн редактор'};
 type Admin={id:string;email:string;name:string;role:Role;createdAt:number;primary:boolean};
 
 // Readable random password: no look-alike characters, 16 chars from a 56-symbol alphabet.
@@ -52,7 +52,7 @@ export default function AdminUsers(){
    <p className="admin-muted">Нэвтрэх и-мэйл, нууц үгийг та өгнө. Тухайн хүн <b>darkhanzar.mn/login</b> хаягаар нэвтэрч <b>/admin</b> руу орно. Ижил Gmail хаягаар Google-ээр нэвтэрч ч болно.</p>
    <form onSubmit={create}>
     <div className="admin-plan-fields">
-     <label>Эрх<select value={role} onChange={e=>setRole(e.target.value as Role)}><option value="moderator">Хяналтын ажилтан — зөвхөн зар шалгах</option><option value="editor">Редактор — зөвхөн мэдээ</option><option value="admin">Админ — бүх удирдлага</option></select></label>
+     <label>Эрх<select value={role} onChange={e=>setRole(e.target.value as Role)}><option value="moderator">Хяналтын ажилтан — зөвхөн зар шалгах</option><option value="editor">Редактор — зөвхөн мэдээ</option><option value="localeditor">Орон нутгийн мэдээллийн редактор — зөвхөн «Дарханы мэдээлэл»</option><option value="admin">Админ — бүх удирдлага</option></select></label>
      <label>Нэр<input required maxLength={100} value={name} onChange={e=>setName(e.target.value)} placeholder="Жишээ: Б. Болд"/></label>
      <label>Нэвтрэх и-мэйл<input required type="email" maxLength={191} value={email} onChange={e=>setEmail(e.target.value)} placeholder="admin2@example.com" autoComplete="off"/></label>
      <label>Нууц үг (12+ тэмдэгт)<input required type={show?'text':'password'} minLength={12} maxLength={128} value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password"/></label>
