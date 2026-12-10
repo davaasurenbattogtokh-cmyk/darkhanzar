@@ -3,7 +3,7 @@ import {useEffect,useState} from 'react';
 
 type Count={visitors:number;views:number};
 type Row={name:string;title?:string;visitors:number;views:number};
-type Stats={days:number;online:number;today:Count;yesterday:Count;period:Count;series:({day:string}&Count)[];pages:Row[];referrers:Row[];devices:Row[]};
+type Stats={days:number;online:number;today:Count;yesterday:Count;period:Count;app?:{today:Count;period:Count;installs:number;installsTotal:number};series:({day:string}&Count)[];pages:Row[];referrers:Row[];devices:Row[]};
 const deviceLabels:Record<string,string>={mobile:'Гар утас',desktop:'Компьютер',tablet:'Таблет'};
 const nf=new Intl.NumberFormat('mn-MN');
 function pageLabel(r:Row){
@@ -33,6 +33,11 @@ export default function VisitsAdmin(){
    <div className="visits-card"><span>Өчигдөр</span><strong>{nf.format(stats.yesterday.visitors)}</strong><small>зочин · {nf.format(stats.yesterday.views)} үзэлт</small></div>
    <div className="visits-card"><span>Сүүлийн {stats.days} хоног</span><strong>{nf.format(stats.period.visitors)}</strong><small>зочин · {nf.format(stats.period.views)} үзэлт</small></div>
   </div>
+  {stats.app&&<div className="visits-cards visits-app">
+   <div className="visits-card app"><span>📲 Апп-аар · өнөөдөр</span><strong>{nf.format(stats.app.today.visitors)}</strong><small>зочин · {nf.format(stats.app.today.views)} үзэлт</small></div>
+   <div className="visits-card app"><span>📲 Апп-аар · {stats.days} хоног</span><strong>{nf.format(stats.app.period.visitors)}</strong><small>зочин · {nf.format(stats.app.period.views)} үзэлт{stats.period.views?` · нийт үзэлтийн ${Math.round(stats.app.period.views/stats.period.views*100)}%`:''}</small></div>
+   <div className="visits-card app"><span>Апп суулгасан · {stats.days} хоног</span><strong>{nf.format(stats.app.installs)}</strong><small>төхөөрөмж · бүгд {nf.format(stats.app.installsTotal)}</small></div>
+  </div>}
   <section className="admin-card">
    <div className="admin-card-heading"><h2>Өдөр тутмын хандалт</h2><div className="visits-range">{[7,30,90].map(d=><button key={d} className={d===days?'selected':''} onClick={()=>setDays(d)}>{d} хоног</button>)}</div></div>
    <div className="visits-chart" role="img" aria-label="Өдөр тутмын үзэлт, зочны тоо">{stats.series.map(s=><div key={s.day} className="visits-bar" title={`${s.day}: ${s.visitors} зочин, ${s.views} үзэлт`}><i style={{height:`${s.views/max*100}%`}}/><b style={{height:`${s.visitors/max*100}%`}}/></div>)}</div>

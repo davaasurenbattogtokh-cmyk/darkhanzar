@@ -2,11 +2,12 @@ import {startSync,stepSync,localDay} from '../source-sync.mjs';
 import {dailyFacebookImport} from '../facebook-import.mjs';
 import {pruneVisits} from '../visits.mjs';
 import {notifyPendingListings} from '../notify.mjs';
+import {pushTick} from '../push.mjs';
 export function startScheduler(env,pool){
  const uneguiEnabled=env.UNEGUI_SYNC_ENABLED==='true';
  let running=false,mailing=false;
  // New ads awaiting review are e-mailed to admins around the clock (no-op until SMTP_* is set).
- const mailTick=async()=>{if(mailing)return;mailing=true;try{await notifyPendingListings(env);}catch{console.error('New-listing e-mail check failed.');}finally{mailing=false;}};
+ const mailTick=async()=>{if(mailing)return;mailing=true;try{await notifyPendingListings(env);}catch{console.error('New-listing e-mail check failed.');}try{await pushTick(env);}catch{console.error('Push notification check failed.');}finally{mailing=false;}};
  const tick=async()=>{
   void mailTick();
   if(running)return;const now=new Date();const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ulaanbaatar',hour:'2-digit',hourCycle:'h23'}).format(now));

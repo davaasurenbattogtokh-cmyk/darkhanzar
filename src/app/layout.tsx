@@ -15,6 +15,7 @@ import './install.css';
 import type { Viewport } from 'next';
 import VisitTracker from '@/components/VisitTracker';
 import InstallApp from '@/components/InstallApp';
+import PushPrompt from '@/components/PushPrompt';
 export const viewport: Viewport = {themeColor:'#ffffff'};
 const siteTitle='Darkhanzar — Ойрхон хай. Амархан ол.';
 const siteDescription='Дархан-Уул аймгийн зарын нэгдсэн платформ. Орон нутгийн худалдаа, үйлчилгээ, ажлын зар.';
@@ -30,4 +31,4 @@ export const metadata: Metadata = {
  icons:{icon:[{url:'/icons/icon.svg',type:'image/svg+xml'},{url:'/icons/icon-192.png',sizes:'192x192',type:'image/png'}],apple:'/icons/apple-touch-icon.png'},
  appleWebApp:{capable:true,title:'Darkhanzar',statusBarStyle:'default'},
 };
-export default function RootLayout({children}:{children:React.ReactNode}) {return <html lang="mn"><body>{children}<VisitTracker/><InstallApp/></body></html>;}
+export default function RootLayout({children}:{children:React.ReactNode}) {return <html lang="mn"><body>{children}<VisitTracker/><InstallApp/><PushPrompt/></body></html>;}

@@ -8,7 +8,7 @@ export async function migrate(pool,env){
   const ddl=await readFile(new URL('./schema.sql',import.meta.url),'utf8');
   for(const sql of ddl.split(';').map(s=>s.trim()).filter(Boolean))await c.query(sql);
   // Columns added after a table first shipped (CREATE TABLE IF NOT EXISTS does not add them).
-  for(const [table,column,definition] of [['news_articles','video',"VARCHAR(120) NOT NULL DEFAULT '' AFTER cover"]]){
+  for(const [table,column,definition] of [['news_articles','video',"VARCHAR(120) NOT NULL DEFAULT '' AFTER cover"],['site_visits','app','TINYINT NOT NULL DEFAULT 0 AFTER device']]){
    const [cols]=await c.execute('SELECT COUNT(*) AS n FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=? AND COLUMN_NAME=?',[table,column]);
    if(!Number(cols[0].n))await c.query(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
   }

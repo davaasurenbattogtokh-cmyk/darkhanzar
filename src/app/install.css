@@ -22,3 +22,8 @@
 @media(min-width:601px){.install-guide-backdrop{place-items:center}}
 /* Phones: sit above the bottom navigation bar. */
 @media(max-width:600px){.install-banner{left:12px;right:12px;width:auto;bottom:calc(80px + env(safe-area-inset-bottom))}}
+
+.push-bell{font-size:44px;line-height:1}
+.push-message{margin:14px 0 0;font-size:13px;color:#0f766e}
+.install-guide .push-off{background:#eef1f6;color:#101c45}
+.push-admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}

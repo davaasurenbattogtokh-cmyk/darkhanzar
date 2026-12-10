@@ -35,21 +35,32 @@ async function daySalt(env,day){
  return (await first(env,'SELECT salt FROM visit_salts WHERE day=?',day)).salt;
 }
 
-export async function recordVisit(env,{path,referrer,ip,ua,siteHost,now=Date.now()}){
+async function visitorOf(env,ip,ua,day){const salt=await daySalt(env,day);return createHash('sha256').update(`${salt}|${ip}|${ua}`).digest('hex').slice(0,32);}
+
+// app: the page was opened from the installed app (home-screen icon), not a browser tab.
+export async function recordVisit(env,{path,referrer,ip,ua,siteHost,app=false,now=Date.now()}){
  if(isBot(ua))return false;
  const clean=cleanPath(path);if(!clean)return false;
- const day=visitDay(now),salt=await daySalt(env,day);
- const visitor=createHash('sha256').update(`${salt}|${ip}|${ua}`).digest('hex').slice(0,32);
+ const day=visitDay(now),visitor=await visitorOf(env,ip,ua,day);
  // A real person rarely opens 300 pages a day; beyond that it is a script, not a visitor.
  const seen=await first(env,'SELECT COUNT(*) AS n FROM site_visits WHERE day=? AND visitor=?',day,visitor);
  if(Number(seen?.n||0)>=300)return false;
- await run(env,'INSERT INTO site_visits (id,day,visitor,path,referrer,device,created_at) VALUES (?,?,?,?,?,?,?)',crypto.randomUUID(),day,visitor,clean,referrerHost(referrer,siteHost),deviceOf(ua),now);
+ await run(env,'INSERT INTO site_visits (id,day,visitor,path,referrer,device,app,created_at) VALUES (?,?,?,?,?,?,?,?)',crypto.randomUUID(),day,visitor,clean,referrerHost(referrer,siteHost),deviceOf(ua),app===true?1:0,now);
+ return true;
+}
+
+// One install per device per day (Android reports the install; iPhone is counted on the app's first launch).
+export async function recordInstall(env,{ip,ua,now=Date.now()}){
+ if(isBot(ua))return false;
+ const day=visitDay(now),visitor=await visitorOf(env,ip,ua,day);
+ await run(env,'INSERT INTO app_installs (id,day,visitor,device,created_at) VALUES (?,?,?,?,?) ON CONFLICT(day,visitor) DO NOTHING',crypto.randomUUID(),day,visitor,deviceOf(ua),now);
  return true;
 }
 
 export async function pruneVisits(env,now=Date.now()){
  await run(env,'DELETE FROM site_visits WHERE created_at<?',now-RETENTION_DAYS*DAY);
  await run(env,'DELETE FROM visit_salts WHERE day<?',visitDay(now-DAY));
+ await run(env,'DELETE FROM app_installs WHERE created_at<?',now-RETENTION_DAYS*DAY);
 }
 
 const counts=async(env,where,...a)=>{const r=await first(env,`SELECT COUNT(DISTINCT visitor) AS visitors, COUNT(*) AS views FROM site_visits WHERE ${where}`,...a);return {visitors:Number(r?.visitors||0),views:Number(r?.views||0)};};
@@ -71,6 +82,7 @@ export async function visitStats(env,{days=30,now=Date.now()}={}){
   today:await counts(env,'day=?',today),
   yesterday:await counts(env,'day=?',visitDay(now-DAY)),
   period:await counts(env,'day>=?',from),
+  app:{today:await counts(env,'day=? AND app=1',today),period:await counts(env,'day>=? AND app=1',from),installs:Number((await first(env,'SELECT COUNT(*) AS n FROM app_installs WHERE day>=?',from))?.n||0),installsTotal:Number((await first(env,'SELECT COUNT(*) AS n FROM app_installs'))?.n||0)},
   series,pages:pages.map(num),referrers:referrers.map(num),devices:devices.map(num),
  };
 }
@@ -82,7 +94,9 @@ export async function handleVisitAPI(request,env,ip='unknown'){
   if(!validMutationOrigin(request))return json({ok:false},403);
   const text=await request.text().catch(()=>'');if(text.length>2048)return json({ok:false},413);
   let body;try{body=JSON.parse(text);}catch{return json({ok:false},400);}
-  await recordVisit(env,{path:body?.path,referrer:body?.referrer,ip,ua:request.headers.get('User-Agent')||'',siteHost:url.hostname});
+  const ua=request.headers.get('User-Agent')||'';
+  if(body?.event==='install')await recordInstall(env,{ip,ua});
+  else await recordVisit(env,{path:body?.path,referrer:body?.referrer,ip,ua,siteHost:url.hostname,app:body?.app===true});
   return new Response(null,{status:204,headers:{'Cache-Control':'no-store'}});
  }
  if(url.pathname==='/api/admin/visits'){

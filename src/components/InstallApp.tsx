@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
+import {trackInstall} from '@/lib/track';
 
 // «Апп суулгах»: registers the service worker and offers to install darkhanzar.mn as an app.
 // Android / desktop Chrome get the browser's install dialog; iPhone/iPad (no such dialog) get a short guide.
@@ -20,10 +21,10 @@ export default function InstallApp(){
  const [installed,setInstalled]=useState(false);
  useEffect(()=>{
   if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});
-  if(isStandalone()){setInstalled(true);return;}
+  if(isStandalone()){setInstalled(true);trackInstall();return;}
   const admin=window.location.pathname.startsWith('/admin');
   const onPrompt=(e:Event)=>{e.preventDefault();setPrompt(e as InstallEvent);if(!admin&&!recentlyDismissed())setBanner(true);};
-  const onInstalled=()=>{setInstalled(true);setBanner(false);setGuide(false);};
+  const onInstalled=()=>{trackInstall();setInstalled(true);setBanner(false);setGuide(false);};
   const onOpen=()=>setGuide(true);
   window.addEventListener('beforeinstallprompt',onPrompt);
   window.addEventListener('appinstalled',onInstalled);

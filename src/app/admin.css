@@ -46,3 +46,4 @@
 .featured-admin-actions{display:flex;align-items:center;gap:8px}
 .featured-admin-actions select{border:1px solid #e5e8ef;border-radius:8px;padding:8px;font:inherit;background:#fff}
 @media(max-width:700px){.featured-admin-list article{grid-template-columns:56px minmax(0,1fr)}.featured-admin-list img,.featured-admin-noimg{width:56px;height:56px}.featured-admin-actions{grid-column:1/-1;flex-wrap:wrap}}
+.visits-app{margin-top:-6px}.visits-card.app{background:linear-gradient(160deg,#fff8dc,#ffeeb0);border-color:#f3c94f}
