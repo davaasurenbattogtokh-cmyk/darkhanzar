@@ -27,7 +27,7 @@ test('City classification never conflates Sukhbaatar district/province with Sele
 test('Daily run is idempotent, deduplicated, atomic and includes city evidence from the matching detail only',async()=>{
  const {env}=fixture(),source=fakeSource();let s=await startSync(env);const id=s.runId;assert.equal((await startSync(env)).runId,id);assert.equal(await publicSnapshot(env),null);
  for(let i=0;i<10&&s.status==='running';i++)s=await stepSync(env,id,source);
- assert.equal(s.status,'succeeded');const publication=await publicSnapshot(env);assert.deepEqual(publication.counts,{darkhanuul:1,khutul:2,sukhbaatar:1});assert.equal(publication.excludedUnclear,1);assert.equal(new Set(publication.items.map(x=>x.id)).size,4);assert.equal(publication.items.some(x=>x.id==='99'),false);const count=source.calls.length;await stepSync(env,id,source);await startSync(env);assert.equal(source.calls.length,count);
+ assert.equal(s.status,'succeeded');const publication=await publicSnapshot(env);assert.deepEqual(publication.counts,{darkhanuul:1},'Selenge (Хөтөл, Сүхбаатар хот) ads are no longer published');assert.equal(publication.excludedUnclear,1);assert.equal(new Set(publication.items.map(x=>x.id)).size,1);assert(publication.items.every(x=>x.region==='darkhanuul'));assert.equal(publication.items.some(x=>x.id==='99'),false);const count=source.calls.length;await stepSync(env,id,source);await startSync(env);assert.equal(source.calls.length,count);
 });
 test('Source errors preserve the last complete publication and stop the day without retries',async()=>{
  const {env,db,objects}=fixture();objects.set('prior',{text:async()=>JSON.stringify({collectedCount:7})});db.prepare('INSERT INTO source_publication VALUES (1,?,?,?)').run('prior','2026-01-01',7);

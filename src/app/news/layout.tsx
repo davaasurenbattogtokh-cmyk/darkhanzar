@@ -6,7 +6,7 @@ import './news.css';
 export const metadata:Metadata={
  metadataBase:new URL(process.env.APP_ORIGIN||'https://darkhanzar.mn'),
  title:{default:'Бизнес мэдээ · Darkhanzar',template:'%s · Darkhanzar Бизнес'},
- description:'Дархан-Уул, Сүхбаатар, Хөтөл болон Монголын бизнес, эдийн засаг, санхүүгийн мэдээ.',
+ description:'Дархан-Уул болон Монголын бизнес, эдийн засаг, санхүүгийн мэдээ.',
  robots:{index:true,follow:true},
  openGraph:{siteName:'Darkhanzar Бизнес',locale:'mn_MN',type:'website',images:[{url:'/news-og.png',width:1200,height:630}]},
 };
@@ -22,7 +22,7 @@ export default function NewsLayout({children}:{children:React.ReactNode}){
   </header>
   <main className="news-main">{children}</main>
   <footer className="news-footer">
-   <div><a className="news-brand" href="/news"><Logo/><span>Бизнес</span></a><p>Дархан-Уул, Сүхбаатар, Хөтөлийн бизнес, эдийн засгийн мэдээ.</p></div>
+   <div><a className="news-brand" href="/news"><Logo/><span>Бизнес</span></a><p>Дархан-Уулын бизнес, эдийн засгийн мэдээ.</p></div>
    <nav aria-label="Холбоос"><a href="/">Зарын сайт</a><a href="/privacy">Нууцлалын бодлого</a><a href="/terms">Үйлчилгээний нөхцөл</a><a href="mailto:techopenworld@gmail.com">Холбоо барих</a></nav>
    <small>© {new Date().getFullYear()} Darkhanzar</small>
   </footer>

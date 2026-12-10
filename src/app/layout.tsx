@@ -13,7 +13,7 @@ import './promotions.css';
 import './market-news.css';
 import VisitTracker from '@/components/VisitTracker';
 const siteTitle='Darkhanzar — Ойрхон хай. Амархан ол.';
-const siteDescription='Дархан-Уул, Сүхбаатар хот, Хөтөлийн зарын нэгдсэн платформ. Орон нутгийн худалдаа, үйлчилгээ, ажлын зар.';
+const siteDescription='Дархан-Уул аймгийн зарын нэгдсэн платформ. Орон нутгийн худалдаа, үйлчилгээ, ажлын зар.';
 // Link previews (Facebook, Messenger, Viber, X): without og:image a shared link shows as plain text.
 export const metadata: Metadata = {
  metadataBase:new URL(process.env.APP_ORIGIN||'https://darkhanzar.mn'),

@@ -4,7 +4,7 @@ import {NewsCard,ListingRail} from '@/components/news/NewsCard';
 import {NewsBanner} from '@/components/news/NewsClient';
 
 export const dynamic='force-dynamic';
-export const metadata:Metadata={title:'Видео мэдээ',description:'Дархан-Уул, Сүхбаатар, Хөтөлийн бизнес, эдийн засгийн видео мэдээ · Darkhanzar',alternates:{canonical:'/news/video'}};
+export const metadata:Metadata={title:'Видео мэдээ',description:'Дархан-Уулын бизнес, эдийн засгийн видео мэдээ · Darkhanzar',alternates:{canonical:'/news/video'}};
 const PER_PAGE=12;
 type Props={searchParams:Promise<{page?:string}>};
 

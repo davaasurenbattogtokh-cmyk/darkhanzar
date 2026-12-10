@@ -26,8 +26,9 @@ test('Category and location come from keywords; Darkhan is the default',()=>{
  assert.equal(findCategory('iPhone 13 Pro утас'),'phones');
  assert.equal(findCategory('Ажилтан авна, цалин 1.5 сая'),'jobs');
  assert.equal(findCategory('Юм зарна'),'home');
- assert.equal(findRegion('Хөтөлд байрлах байр'),'khutul');
- assert.equal(findRegion('Сүхбаатар хотод'),'sukhbaatar');
+ assert.equal(findRegion('Хөтөлд байрлах байр'),null,'Selenge posts are outside the area');
+ assert.equal(findRegion('Сүхбаатар хотод'),null);
+ assert.equal(findRegion('Дархан, Хөтөлийн замд'),'darkhan');
  assert.equal(findRegion('Шинэ Дархан, 15-р хороолол'),'darkhan');
 });
 

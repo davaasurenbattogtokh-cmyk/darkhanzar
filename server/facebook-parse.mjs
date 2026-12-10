@@ -2,7 +2,7 @@
 // Only posts that carry a phone number become listings; photos are checked by the importer.
 
 const categoryNames={property:'Үл хөдлөх',cars:'Автомашин',fashion:'Хувцас, хэрэглэл',jobs:'Ажлын зар',kids:'Хүүхдийн бараа',computers:'Компьютер, сэлбэг',phones:'Утас, дугаар',electronics:'Цахилгаан бараа',home:'Гэр ахуйн бараа',equipment:'Төхөөрөмж, материал',hobby:'Амралт, спорт, хобби',health:'Эрүүл мэнд, гоо сайхан',animals:'Мал, амьтан, ургамал',services:'Үйлчилгээ',free:'Үнэгүй өгнө',newyear:'Шинэ жил'};
-const placeLabels={darkhan:'Дархан',khongor:'Хонгор',orkhon:'Орхон',sharyngol:'Шарын гол',sukhbaatar:'Сүхбаатар хот',khutul:'Хөтөл'};
+const placeLabels={darkhan:'Дархан',khongor:'Хонгор',orkhon:'Орхон',sharyngol:'Шарын гол'};
 
 // Keyword → category. Phrases are matched on lower-cased text; the category with most hits wins.
 const KEYWORDS={
@@ -61,8 +61,9 @@ export function findCategory(text){
 
 export function findRegion(text){
  const t=String(text||'').toLocaleLowerCase('mn');
- if(/хөтөл/u.test(t))return 'khutul';
- if(/сүхбаатар\s*(хот|сум)|сүхбаатар\b(?!\s*(дүүрэг|гудамж|талбай))/u.test(t)&&!/дархан/u.test(t))return 'sukhbaatar';
+ // Selenge (Хөтөл, Сүхбаатар хот) is outside the site's area: such posts are not imported.
+ if(/хөтөл/u.test(t)&&!/дархан/u.test(t))return null;
+ if(/сүхбаатар\s*(хот|сум)|сүхбаатар\b(?!\s*(дүүрэг|гудамж|талбай))/u.test(t)&&!/дархан/u.test(t))return null;
  if(/шарын\s*гол/u.test(t))return 'sharyngol';
  if(/хонгор/u.test(t))return 'khongor';
  if(/орхон\s*сум/u.test(t))return 'orkhon';

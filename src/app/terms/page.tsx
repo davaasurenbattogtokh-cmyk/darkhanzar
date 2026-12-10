@@ -5,7 +5,7 @@ export const metadata:Metadata={title:'Үйлчилгээний нөхцөл · 
 
 export default function Terms(){
  return <LegalPage title="Үйлчилгээний нөхцөл">
-  <p><strong>Darkhanzar</strong> (darkhanzar.mn) нь Дархан-Уул, Сүхбаатар, Хөтөлийн оршин суугчдад зар нийтлэх, хайх боломж олгох онлайн платформ юм. Сайтыг ашигласнаар та энэхүү нөхцөл болон <a href="/privacy">Нууцлалын бодлого</a>-ыг хүлээн зөвшөөрч байна.</p>
+  <p><strong>Darkhanzar</strong> (darkhanzar.mn) нь Дархан-Уулын оршин суугчдад зар нийтлэх, хайх боломж олгох онлайн платформ юм. Сайтыг ашигласнаар та энэхүү нөхцөл болон <a href="/privacy">Нууцлалын бодлого</a>-ыг хүлээн зөвшөөрч байна.</p>
 
   <Section title="1. Бүртгэл">
    <ul>

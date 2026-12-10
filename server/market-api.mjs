@@ -1,6 +1,6 @@
 import {adminIdentity,validMutationOrigin} from './admin-api.mjs';
 import {validateDraft} from '../src/lib/domain.mjs';
-const locationLabels={darkhan:'Дархан',khongor:'Хонгор',orkhon:'Орхон',sharyngol:'Шарын гол',sukhbaatar:'Сүхбаатар хот',khutul:'Хөтөл'};
+const locationLabels={darkhan:'Дархан',khongor:'Хонгор',orkhon:'Орхон',sharyngol:'Шарын гол'};
 export const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 export class PublicError extends Error{constructor(message,status=400){super(message);this.status=status;}}
 export async function bodyJSON(request,limit=65536){

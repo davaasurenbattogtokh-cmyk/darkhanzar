@@ -1,4 +1,4 @@
-const homeBanner={enabled:true, title:'Ойрхоноос хай. Амархан ол.', subtitle:'Дархан-Уул, Сүхбаатар хот, Хөтөлийн худалдаа, үйлчилгээ нэг дор.', desktopImage:'', mobileImage:'', buttonText:'Зар нэмэх', href:'#post'};
+const homeBanner={enabled:true, title:'Ойрхоноос хай. Амархан ол.', subtitle:'Дархан-Уулын бүх сумын худалдаа, үйлчилгээ нэг дор.', desktopImage:'', mobileImage:'', buttonText:'Зар нэмэх', href:'#post'};
 export const bannerSlots=[
  {id:'homeTop',label:'Нүүр хуудасны дээд баннер',description:'Нүүр хуудсанд, хайлтын хэсгийн дээр.',width:1200,height:300,mobileWidth:640,mobileHeight:320},
  {id:'categoryTop',label:'Ангиллын баннер',description:'Сонгосон ангиллын зарын жагсаалтын дээр.',width:1200,height:200,mobileWidth:640,mobileHeight:320},
@@ -8,7 +8,7 @@ export const bannerSlots=[
 ];
 export const defaultSettings = {
   banner: homeBanner,
-  bannerPlacements:{homeTop:homeBanner,categoryTop:{enabled:true,title:'Зараа ойрхоноос хүргэе.',subtitle:'Таны хэрэглэхгүй зүйл хэн нэгэнд хэрэгтэй.',desktopImage:'',mobileImage:'',buttonText:'Зар нэмэх',href:'#post'},newsTop:{enabled:false,title:'Таны сурталчилгаа энд',subtitle:'Darkhanzar бизнес мэдээ',desktopImage:'',mobileImage:'',buttonText:'',href:'/'},newsArticle:{enabled:false,title:'Таны сурталчилгаа энд',subtitle:'Darkhanzar бизнес мэдээ',desktopImage:'',mobileImage:'',buttonText:'',href:'/'},inlineCard:{enabled:true,title:'Таны зар энд байж болно.',subtitle:'Дархан-Уул · Сүхбаатар хот · Хөтөл',desktopImage:'',mobileImage:'',buttonText:'Зар нэмэх',href:'#post',slides:[]}},
+  bannerPlacements:{homeTop:homeBanner,categoryTop:{enabled:true,title:'Зараа ойрхоноос хүргэе.',subtitle:'Таны хэрэглэхгүй зүйл хэн нэгэнд хэрэгтэй.',desktopImage:'',mobileImage:'',buttonText:'Зар нэмэх',href:'#post'},newsTop:{enabled:false,title:'Таны сурталчилгаа энд',subtitle:'Darkhanzar бизнес мэдээ',desktopImage:'',mobileImage:'',buttonText:'',href:'/'},newsArticle:{enabled:false,title:'Таны сурталчилгаа энд',subtitle:'Darkhanzar бизнес мэдээ',desktopImage:'',mobileImage:'',buttonText:'',href:'/'},inlineCard:{enabled:true,title:'Таны зар энд байж болно.',subtitle:'Дархан · Хонгор · Орхон · Шарын гол',desktopImage:'',mobileImage:'',buttonText:'Зар нэмэх',href:'#post',slides:[]}},
   newsSidebarListings: 5,
   promotionPlans: [
     {id:'special-1',label:'Онцгой · 1 хоног',days:1,price:0,enabled:false,categoryPrices:{}},
@@ -16,7 +16,11 @@ export const defaultSettings = {
     {id:'special-30',label:'Онцгой · 30 хоног',days:30,price:0,enabled:false,categoryPrices:{}},
   ],
 };
-export function normalizeSiteSettings(input){
+// Saved settings may still carry the old default texts that named Selenge (removed from the site's area).
+const retiredTexts=[['Дархан-Уул, Сүхбаатар хот, Хөтөлийн худалдаа, үйлчилгээ нэг дор.',homeBanner.subtitle],['Дархан-Уул · Сүхбаатар хот · Хөтөл','Дархан · Хонгор · Орхон · Шарын гол']];
+function retireSelenge(input){if(!input||typeof input!=='object')return input;let s=JSON.stringify(input);if(!retiredTexts.some(([a])=>s.includes(a)))return input;for(const [a,b] of retiredTexts)s=s.split(a).join(b);return JSON.parse(s);}
+export function normalizeSiteSettings(raw){
+ const input=retireSelenge(raw);
  const homeTop=input?.bannerPlacements?.homeTop||input?.banner||defaultSettings.banner;
  return {...input,banner:homeTop,bannerPlacements:{homeTop,categoryTop:input?.bannerPlacements?.categoryTop||defaultSettings.bannerPlacements.categoryTop,newsTop:input?.bannerPlacements?.newsTop||defaultSettings.bannerPlacements.newsTop,newsArticle:input?.bannerPlacements?.newsArticle||defaultSettings.bannerPlacements.newsArticle,inlineCard:input?.bannerPlacements?.inlineCard||defaultSettings.bannerPlacements.inlineCard},promotionPlans:input?.promotionPlans||defaultSettings.promotionPlans,newsSidebarListings:Number.isInteger(input?.newsSidebarListings)?input.newsSidebarListings:defaultSettings.newsSidebarListings};
 }

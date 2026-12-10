@@ -32,7 +32,7 @@ export function validateDraft(draft) {
   if (String(draft.title || '').trim().length < 8) return 'Гарчиг хамгийн багадаа 8 тэмдэгттэй байна.';
   if (String(draft.title || '').trim().length > 100) return 'Гарчиг 100 тэмдэгтээс хэтрэхгүй байна.';
   if (String(draft.description || '').trim().length < 20) return 'Тайлбар хамгийн багадаа 20 тэмдэгттэй байна.';
-  if (!['darkhan','khongor','orkhon','sharyngol','sukhbaatar','khutul'].includes(draft.region)) return 'Хамрагдах байршлаас сонгоно уу.';
+  if (!['darkhan','khongor','orkhon','sharyngol'].includes(draft.region)) return 'Хамрагдах байршлаас сонгоно уу.';
   if (String(draft.price).trim() === '' || !Number.isFinite(Number(draft.price)) || Number(draft.price) < 0 || Number(draft.price) > 1000000000000) return 'Үнээ зөв оруулна уу.';
   if (!draft.images?.length) return 'Хамгийн багадаа нэг зураг нэмнэ үү.';
   return '';

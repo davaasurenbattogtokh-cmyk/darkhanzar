@@ -80,6 +80,7 @@ export async function importPosts(env,posts,{fetcher=fetch}={}){
   if(await first(env,'SELECT post_id FROM facebook_imports WHERE post_id=?',post.id)){result.already++;continue;}
   const draft=parsePost(post.message);
   if(!draft){await skip(post,'no_phone');continue;}
+   if(!draft.region){await skip(post,'outside_area');continue;}
   const sources=postImages(post);
   if(!sources.length){await skip(post,'no_photo');continue;}
   const images=[];

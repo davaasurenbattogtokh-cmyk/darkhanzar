@@ -23,7 +23,10 @@ export async function handleSourceAPI(request,env){
  try{
   if(path==='/api/source-image'&&request.method==='GET')return sourceImage(request,env);
   if(path==='/api/source-listings'&&request.method==='GET'){
-   const snapshot=await publicSnapshot(env);
+   // Only Darkhan-Uul ads are shown; older snapshots also held Selenge (Хөтөл, Сүхбаатар хот) ads.
+   const published=await publicSnapshot(env);
+   const snapshot=published&&{...published,items:published.items.filter(i=>i.region==='darkhanuul')};
+   if(snapshot){snapshot.collectedCount=snapshot.items.length;if(snapshot.counts)snapshot.counts={darkhanuul:snapshot.items.length};}
    if(new URL(request.url).searchParams.get('format')==='csv'){
     if(!snapshot)return Response.redirect(new URL('/data/unegui-darkhan.csv',request.url).href,302);
     const fields=['id','title','category','price','priceLabel','location','url','observedAt'];

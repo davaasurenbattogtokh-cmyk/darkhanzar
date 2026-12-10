@@ -71,11 +71,11 @@ export async function stepSync(env,runId,{fetcher=fetch}={}){
    }
    if(unresolved.length<=3)state.phase='publish';
   }else if(state.phase==='publish'){
-   const selected=items.filter(i=>['darkhanuul','khutul','sukhbaatar'].includes(i.region));
+   const selected=items.filter(i=>i.region==='darkhanuul');
    state.excludedUnclear=items.filter(i=>!i.region).length;
-   const counts=Object.fromEntries(['darkhanuul','khutul','sukhbaatar'].map(region=>[region,selected.filter(i=>i.region===region).length]));
+   const counts=Object.fromEntries(['darkhanuul'].map(region=>[region,selected.filter(i=>i.region===region).length]));
    const observedAt=nowISO(),objectKey=`${prefix}/published.json`;
-   const snapshot={schemaVersion:5,sourceName:'Unegui.mn',observedAt,collectedCount:selected.length,coverage:'regional_lists_complete_city_scope_explicit_only',scope:'Дархан-Уул бүхэлдээ; Сэлэнгийн Хөтөл, Сүхбаатар хотын байршил дурдсан зарууд',counts,excludedUnclear:state.excludedUnclear,items:selected.map(({cityChecked,detailChecked,sourceRegion,...i})=>i)};
+   const snapshot={schemaVersion:5,sourceName:'Unegui.mn',observedAt,collectedCount:selected.length,coverage:'regional_lists_complete_city_scope_explicit_only',scope:'Дархан-Уул бүхэлдээ',counts,excludedUnclear:state.excludedUnclear,items:selected.map(({cityChecked,detailChecked,sourceRegion,...i})=>i)};
    await putObject(env,objectKey,snapshot);
    state.counts={...state.counts,...counts};state.phase='complete';
    await env.DB.batch([
