@@ -7,7 +7,8 @@ export const toSourceListings=(data:SourceData):Listing[]=>data.items.map((entry
   id:`UN-${entry.id}`,title:entry.title,description:'Бүтэн тайлбар болон холбоо барих мэдээллийг Unegui.mn дээрх эх зарын хуудаснаас үзнэ үү.',
   category:entry.category,categoryLabel:categories.find(c=>c.id===entry.category)?.label||'Бусад',subcategory:entry.subcategory||categories.find(c=>c.id===entry.category)?.label||'',
   price:entry.price??0,region:entry.region,place:entry.location,images:entry.localImages||(entry.images?.length?entry.images:entry.thumbnail?[entry.thumbnail]:[]).map(url=>`/api/source-image?url=${encodeURIComponent(url)}`),
-  featured:!!entry.sourcePromotion,condition:'unknown',status:'published',
+  // Unegui's own paid placement is not a Darkhanzar promotion: never show it as «Онцлох».
+  featured:false,condition:'unknown',status:'published',
   createdAt:Date.parse(data.observedAt)-i*1000,ownerId:'external-source',seller:'Unegui.mn',attributes:entry.attributes||{},features:entry.features,
   source:{id:entry.id,url:entry.url,priceLabel:entry.priceLabel,priceUnknown:entry.price===null,publishedLabel:entry.publishedLabel,observedAt:entry.observedAt,promotion:entry.sourcePromotion,thumbnail:entry.thumbnail??undefined},
 }));
