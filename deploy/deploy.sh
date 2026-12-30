@@ -21,11 +21,15 @@ if pm2 describe darkhanzar >/dev/null 2>&1; then
 else
   pm2 start deploy/ecosystem.config.cjs
 fi
-pm2 save
 
 echo "==> Шалгалт"
 for i in $(seq 1 30); do
-  if curl -fsS -o /dev/null http://127.0.0.1:3000/; then echo "Сайт ажиллаж байна ($(git rev-parse --short HEAD))."; exit 0; fi
+  if curl -fsS --max-time 5 -o /dev/null http://127.0.0.1:3000/; then
+    # Зөвхөн хариу өгч буй хувилбарыг дараагийн асаалтад хадгална.
+    pm2 save
+    echo "Сайт ажиллаж байна ($(git rev-parse --short HEAD))."
+    exit 0
+  fi
   sleep 2
 done
 echo "Сайт хариу өгсөнгүй. Лог:"; pm2 logs darkhanzar --lines 50 --nostream; exit 1

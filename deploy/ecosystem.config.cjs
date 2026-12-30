@@ -6,7 +6,8 @@ module.exports = {
     name: 'darkhanzar',
     cwd: root,
     script: 'server.js',
-    node_args: '--env-file-if-exists=.env',
+    // On boot Node reads --env-file before PM2's cluster worker changes cwd.
+    node_args: [`--env-file-if-exists=${path.join(root, '.env')}`],
     env: {NODE_ENV: 'production'},
     instances: 1,
     max_memory_restart: '1G',

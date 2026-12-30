@@ -1,8 +1,23 @@
+import {setTimeout as delay} from 'node:timers/promises';
 import {readFile} from 'node:fs/promises';
 import {MySQLBucket} from './mysql.mjs';
 import {defaultSettings,cleanSettings} from '../../src/lib/site-settings.mjs';
+
+// PM2 can start before local MySQL accepts connections after a VPS reboot.
+// Retry only the initial connection, never a partially executed migration.
+export async function connectForMigration(pool, wait = delay) {
+  for (let retries = 0; ; retries++) {
+    try {
+      return await pool.getConnection();
+    } catch (error) {
+      if (error.code !== 'ECONNREFUSED' || retries >= 15) throw error;
+      await wait(2000);
+    }
+  }
+}
+
 export async function migrate(pool,env){
- const c=await pool.getConnection();let held=false;
+ const c=await connectForMigration(pool);let held=false;
  try{
   const [locks]=await c.execute("SELECT GET_LOCK('darkhanzar-schema-v1',30) AS held");held=locks[0].held===1;if(!held)throw Error('Schema migration is busy');
   const ddl=await readFile(new URL('./schema.sql',import.meta.url),'utf8');
